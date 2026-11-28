@@ -1,4 +1,82 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Oight</title><link>https://Oight.github.io/</link><description>Recent content on Oight</description><generator>Hugo -- gohugo.io</generator><language>zh-cn</language><copyright>Oight</copyright><lastBuildDate>Fri, 20 Nov 2026 09:18:15 +0800</lastBuildDate><atom:link href="https://Oight.github.io/index.xml" rel="self" type="application/rss+xml"/><item><title>如何使用IDEA进行调试——以CS61B Lecture2为例</title><link>https://Oight.github.io/p/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8idea%E8%BF%9B%E8%A1%8C%E8%B0%83%E8%AF%95%E4%BB%A5cs61b-lecture2%E4%B8%BA%E4%BE%8B/</link><pubDate>Fri, 20 Nov 2026 09:18:15 +0800</pubDate><guid>https://Oight.github.io/p/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8idea%E8%BF%9B%E8%A1%8C%E8%B0%83%E8%AF%95%E4%BB%A5cs61b-lecture2%E4%B8%BA%E4%BE%8B/</guid><description>&lt;h1 id="如何使用idea进行调试以cs61b-lecture2为例">如何使用IDEA进行调试——以CS61B Lecture2为例
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Oight</title><link>https://Oight.github.io/</link><description>Recent content on Oight</description><generator>Hugo -- gohugo.io</generator><language>zh-cn</language><copyright>Oight</copyright><lastBuildDate>Sat, 28 Nov 2026 10:29:47 +0800</lastBuildDate><atom:link href="https://Oight.github.io/index.xml" rel="self" type="application/rss+xml"/><item><title>2026鲲鹏杯-图书馆WP</title><link>https://Oight.github.io/p/2026%E9%B2%B2%E9%B9%8F%E6%9D%AF-%E5%9B%BE%E4%B9%A6%E9%A6%86wp/</link><pubDate>Sat, 28 Nov 2026 10:29:47 +0800</pubDate><guid>https://Oight.github.io/p/2026%E9%B2%B2%E9%B9%8F%E6%9D%AF-%E5%9B%BE%E4%B9%A6%E9%A6%86wp/</guid><description>&lt;h2 id="图书馆">图书馆
+&lt;/h2>&lt;p>打开题目存在两个登录入口，上面那个是有验证码不好登，下面的没有验证码，所以先测试下面的登录入口&lt;/p>
+&lt;p>&lt;img src="https://i0.wp.com/tvax2.sinaimg.cn/large/009XQ7msgy1iji1a3srevj31z31321kx.jpg"
+loading="lazy"
+alt="图片"
+>&lt;/p>
+&lt;p>尝试弱口令无果&lt;/p>
+&lt;p>题目提示：&lt;/p>
+&lt;blockquote>
+&lt;p>青苗网络安全大学图书馆上线了，请从图书馆前台入手，审计进入馆员后台，并通过后台功能获取服务器根目录下的 flag&lt;/p>&lt;/blockquote>
+&lt;p>所以审计一下前端&lt;/p>
+&lt;p>在&lt;code>/lib/libres/js/opac-bridge.min.js?v=20261011&lt;/code>下看到很多路由&lt;/p>
+&lt;p>&lt;img src="https://i0.wp.com/tvax3.sinaimg.cn/large/009XQ7msgy1iji1hltz0oj31mn11ohdt.jpg"
+loading="lazy"
+alt="图片"
+>&lt;/p>
+&lt;p>每个都可以试一试，最后试到这里可以看到&lt;/p>
+&lt;p>&lt;img src="https://i0.wp.com/tvax4.sinaimg.cn/large/009XQ7msgy1iji2bk4we6j30gz0cwgpj.jpg"
+loading="lazy"
+alt="图片"
+>&lt;/p>
+&lt;p>访问&lt;code>lib/api/opac/admin/list&lt;/code> 可以看到很多账户的用户名，但密码都是null&lt;/p>
+&lt;p>&lt;img src="https://i0.wp.com/tvax3.sinaimg.cn/large/009XQ7msgy1iji2c39th0j31630u5dor.jpg"
+loading="lazy"
+alt="图片"
+>&lt;/p>
+&lt;p>注意到&lt;code>lib/api/opac/search?q=&lt;/code> 和 &lt;code>/lib/api/opac/suggest?kw=&lt;/code> 是两个搜索功能，试试有没有Sql注入&lt;/p>
+&lt;p>经测试发现在&lt;code>/lib/api/opac/suggest?kw=&lt;/code> 存在Sql注入&lt;/p>
+&lt;p>&lt;img src="https://i0.wp.com/tvax4.sinaimg.cn/large/009XQ7msgy1iji2cpcmwij31er144k3b.jpg"
+loading="lazy"
+alt="图片"
+>&lt;/p>
+&lt;p>然后就可以上Sqlmap了&lt;/p>
+&lt;p>&lt;img src="https://i0.wp.com/tvax2.sinaimg.cn/large/009XQ7msgy1iji2d3u12aj31gx0ynx6c.jpg"
+loading="lazy"
+alt="图片"
+>&lt;/p>
+&lt;p>查库&lt;/p>
+&lt;p>&lt;img src="https://i0.wp.com/tvax2.sinaimg.cn/large/009XQ7msgy1iji2djjp6qj31gx0niwqu.jpg"
+loading="lazy"
+alt="图片"
+>&lt;/p>
+&lt;p>查表&lt;/p>
+&lt;p>&lt;img src="https://i0.wp.com/tvax2.sinaimg.cn/large/009XQ7msgy1iji2dwm6xuj31gu0xlh03.jpg"
+loading="lazy"
+alt="图片"
+>&lt;/p>
+&lt;p>查字段&lt;/p>
+&lt;p>&lt;img src="https://i0.wp.com/tvax4.sinaimg.cn/large/009XQ7msgy1iji2gtbit7j31gs0s0anq.jpg"
+loading="lazy"
+alt="图片"
+>&lt;/p>
+&lt;p>查数据&lt;/p>
+&lt;div class="highlight">&lt;pre tabindex="0" class="chroma">&lt;code class="language-sql" data-lang="sql">&lt;span class="line">&lt;span class="cl">&lt;span class="n">sqlmap&lt;/span>&lt;span class="w"> &lt;/span>&lt;span class="o">-&lt;/span>&lt;span class="n">u&lt;/span>&lt;span class="w"> &lt;/span>&lt;span class="s2">&amp;#34;***/lib/api/opac/suggest?kw=1&amp;#34;&lt;/span>&lt;span class="w"> &lt;/span>&lt;span class="o">-&lt;/span>&lt;span class="n">D&lt;/span>&lt;span class="w"> &lt;/span>&lt;span class="n">qmnu_lib&lt;/span>&lt;span class="w"> &lt;/span>&lt;span class="o">-&lt;/span>&lt;span class="n">T&lt;/span>&lt;span class="w"> &lt;/span>&lt;span class="n">LIB_ADMINS&lt;/span>&lt;span class="w"> &lt;/span>&lt;span class="c1">--dump
+&lt;/span>&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>&lt;img src="https://i0.wp.com/tvax1.sinaimg.cn/large/009XQ7msgy1iji2emf92xj30so0ai10k.jpg"
+loading="lazy"
+alt="图片"
+>&lt;/p>
+&lt;p>拿到账密进行登录&lt;/p>
+&lt;p>&lt;img src="https://i0.wp.com/tvax1.sinaimg.cn/large/009XQ7msgy1iji2eyouzhj31z312w4qp.jpg"
+loading="lazy"
+alt="图片"
+>&lt;/p>
+&lt;p>然后需要耐心翻找，可以找到导出日志的功能&lt;/p>
+&lt;p>&lt;img src="https://i0.wp.com/tvax3.sinaimg.cn/large/009XQ7msgy1iji2fa1fwfj31z310l4qp.jpg"
+loading="lazy"
+alt="图片"
+>&lt;/p>
+&lt;p>可以下载csv，然后上BP&lt;/p>
+&lt;p>&lt;img src="https://i0.wp.com/tvax3.sinaimg.cn/large/009XQ7msgy1iji2flpke7j31jr0tf18l.jpg"
+loading="lazy"
+alt="图片"
+>&lt;/p>
+&lt;p>可以看到这里没有做限制,可以直接访问&lt;code>flag&lt;/code>&lt;/p>
+&lt;p>&lt;img src="https://i0.wp.com/tvax2.sinaimg.cn/large/009XQ7msgy1iji2fvnb72j31jj0g3k0n.jpg"
+loading="lazy"
+alt="图片"
+>&lt;/p>
+&lt;p>成功拿到flag&lt;/p></description></item><item><title>如何使用IDEA进行调试——以CS61B Lecture2为例</title><link>https://Oight.github.io/p/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8idea%E8%BF%9B%E8%A1%8C%E8%B0%83%E8%AF%95%E4%BB%A5cs61b-lecture2%E4%B8%BA%E4%BE%8B/</link><pubDate>Fri, 20 Nov 2026 09:18:15 +0800</pubDate><guid>https://Oight.github.io/p/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8idea%E8%BF%9B%E8%A1%8C%E8%B0%83%E8%AF%95%E4%BB%A5cs61b-lecture2%E4%B8%BA%E4%BE%8B/</guid><description>&lt;h1 id="如何使用idea进行调试以cs61b-lecture2为例">如何使用IDEA进行调试——以CS61B Lecture2为例
 &lt;/h1>&lt;p>这篇博客是我在学习伯克利CS61B时临时起意想写的，由于我的上下文限制，以及最近没有很整块的时间构思行文，导致分布式学习5最近有点难产。&lt;del>所以先写这样一篇水一下博客数&lt;/del>&lt;/p>
 &lt;p>我不是Java大师，甚至我这些代码也是用Zed而不是用IDEA写的，所以我并不擅长Java,也不擅长IDEA的使用，这篇博客纯属我在学习CS61B中的学习笔记，如果有想要学习IDEA使用，被标题党骗进来的，还请轻喷QAQ&lt;/p>
 &lt;h2 id="代码">代码
