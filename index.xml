@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Oight</title><link>https://Oight.github.io/</link><description>Recent content on Oight</description><generator>Hugo -- gohugo.io</generator><language>zh-cn</language><copyright>Oight</copyright><lastBuildDate>Thu, 03 Dec 2026 10:29:47 +0800</lastBuildDate><atom:link href="https://Oight.github.io/index.xml" rel="self" type="application/rss+xml"/><item><title>并行编程学习--MPI</title><link>https://Oight.github.io/p/%E5%B9%B6%E8%A1%8C%E7%BC%96%E7%A8%8B%E5%AD%A6%E4%B9%A0--mpi/</link><pubDate>Thu, 03 Dec 2026 10:29:47 +0800</pubDate><guid>https://Oight.github.io/p/%E5%B9%B6%E8%A1%8C%E7%BC%96%E7%A8%8B%E5%AD%A6%E4%B9%A0--mpi/</guid><description>&lt;p>本来今天要开始做6.824中的Lab1的,但发现以前好像没有接触过并行编程,所以没太想明白要如何并行组织 MapReduce中的Worker进程,所以搜了并行编程的教程,发现还蛮好玩的.所以在这里记录一下.&lt;/p>
 &lt;h3 id="什么是并行编程">什么是并行编程
-&lt;/h3>&lt;p>并行编程是指将一个大型任务分解为多个子任务,并在多个处理单元上同时执行这些子任务,从而加快任务完成速度和提高系统性能.它是多线程编程的一种扩展,专注于充分利用现代多核、核或异构处理器的计算能力.&lt;/p>
+&lt;/h3>&lt;p>并行编程是指将一个大型任务分解为多个子任务,并在多个处理单元上同时执行这些子任务,从而加快任务完成速度和提高系统性能.它是多线程编程的一种扩展,专注于充分利用现代多核、众核或异构处理器的计算能力.&lt;/p>
 &lt;h3 id="为什么需要并行编程">为什么需要并行编程
 &lt;/h3>&lt;p>互联网上有一条广为流传的定律叫摩尔定律,随着技术的发展,人们发现每一代芯片性能提升越来越少,也就是说人们不能再期望像以前一样原地等待硬件的性能提升来实现整体性能的提升,原本粗放式的编程规则需要被重构.人们开始探索如何榨干当前芯片的每一滴性能,所以大家从高性能计算(HPC)那里借来了并行编程这一技术,使得计算机性能得到更充足的释放.并行计算是实现高性能计算的计算方法,并行编程是实现并行计算的核心技术.&lt;/p>
 &lt;p>在分布式上的并行,可以看作并行计算由单机向多机的延展.&lt;/p>
@@ -118,7 +118,7 @@ alt="图片"
 &lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">launch.
 &lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">--------------------------------------------------------------------------
 &lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>现代CPU一般都支持超线程,所以我们可以加上&lt;code>--use-hwthread-cpus&lt;/code>来实现更多进程的同时运行(有趣的是CPU的超线程可能是并行也可能是并发,Intel的超线程技术就是并行).&lt;/p>
-&lt;p>当然,程序也给了你无限拓展进程的能力: 你可以使用&lt;code>--oversubscribe&lt;/code>参数来无视 slot 上限强行启动更多进程,但不建议你这样做,这回导致你的计算机运行变慢,如果你强行启动的进程过多,还会卡死你的系统,严重时你甚至将无法使用键盘&lt;/p>
+&lt;p>当然,程序也给了你无限拓展进程的能力: 你可以使用&lt;code>--oversubscribe&lt;/code>参数来无视 slot 上限强行启动更多进程,但不建议你这样做,这会导致你的计算机运行变慢,如果你强行启动的进程过多,还会卡死你的系统,严重时你甚至将无法使用键盘&lt;/p>
 &lt;p>更危险的情况是,请不要用root权限运行并行程序,这是因为 MPI 运行时会在临时目录创建大量通信文件。如果以 root 运行且 TMPDIR 配错（比如指到 / 或系统关键目录），清理阶段可能误删系统文件——造成&amp;quot;灾难性破坏&amp;quot;。&lt;/p>
 &lt;p>所幸OpenMPI加了一道防护,如果你只是在&lt;code>mpirun -np 8 ./someProgram&lt;/code>前加上sudo ,程序会报错:&lt;/p>
 &lt;div class="highlight">&lt;pre tabindex="0" class="chroma">&lt;code class="language-bash" data-lang="bash">&lt;span class="line">&lt;span class="cl">prterun has detected an attempt to run as root.
