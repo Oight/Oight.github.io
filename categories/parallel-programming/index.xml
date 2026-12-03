@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Parallel Programming on Oight</title><link>https://Oight.github.io/categories/parallel-programming/</link><description>Recent content in Parallel Programming on Oight</description><generator>Hugo -- gohugo.io</generator><language>zh-cn</language><copyright>Oight</copyright><lastBuildDate>Thu, 03 Dec 2026 10:29:47 +0800</lastBuildDate><atom:link href="https://Oight.github.io/categories/parallel-programming/index.xml" rel="self" type="application/rss+xml"/><item><title>并行编程学习--MPI</title><link>https://Oight.github.io/p/%E5%B9%B6%E8%A1%8C%E7%BC%96%E7%A8%8B%E5%AD%A6%E4%B9%A0--mpi/</link><pubDate>Thu, 03 Dec 2026 10:29:47 +0800</pubDate><guid>https://Oight.github.io/p/%E5%B9%B6%E8%A1%8C%E7%BC%96%E7%A8%8B%E5%AD%A6%E4%B9%A0--mpi/</guid><description>&lt;p>本来今天要开始做6.824中的Lab1的,但发现以前好像没有接触过并行编程,所以没太想明白要如何并行组织 MapReduce中的Worker进程,所以搜了并行编程的教程,发现还蛮好玩的.所以在这里记录一下.&lt;/p>
+&lt;h3 id="什么是并行编程">什么是并行编程
+&lt;/h3>&lt;p>并行编程是指将一个大型任务分解为多个子任务,并在多个处理单元上同时执行这些子任务,从而加快任务完成速度和提高系统性能.它是多线程编程的一种扩展,专注于充分利用现代多核、核或异构处理器的计算能力.&lt;/p>
+&lt;h3 id="为什么需要并行编程">为什么需要并行编程
+&lt;/h3>&lt;p>互联网上有一条广为流传的定律叫摩尔定律,随着技术的发展,人们发现每一代芯片性能提升越来越少,也就是说人们不能再期望像以前一样原地等待硬件的性能提升来实现整体性能的提升,原本粗放式的编程规则需要被重构.人们开始探索如何榨干当前芯片的每一滴性能,所以大家从高性能计算(HPC)那里借来了并行编程这一技术,使得计算机性能得到更充足的释放.并行计算是实现高性能计算的计算方法,并行编程是实现并行计算的核心技术.&lt;/p>
+&lt;p>在分布式上的并行,可以看作并行计算由单机向多机的延展.&lt;/p>
+&lt;h3 id="关于mpi">关于MPI
+&lt;/h3>&lt;p>MPI是Message Passing Interface的缩写,顾名思义,这是一种消息传递接口,其作用是在不同进程间传递消息,从而可以并行地处理任务,即进行并行计算.&lt;/p>
+&lt;p>MPI只是一个标准,其常见的具体实现有OpenMPI,MPICH,IntelMPI等等. MPICH和OpenMPI都是开源的,且都对MPI标准支持度很高,两者编译器可以互相编译,所以可以任选一个学习.&lt;/p>
+&lt;h3 id="简单的hello-world">简单的Hello World
+&lt;/h3>&lt;p>关于MPI的教程,我参考的是这篇&lt;a class="link" href="https://mpitutorial.com/tutorials/mpi-introduction/zh_cn/" target="_blank" rel="noopener"
+>MPI 教程&lt;/a>,有很完善的中文翻译,其作者也有在美国阿贡国家实验室的工作经历, MPICH就是阿贡国家实验室开发的,所以这篇教程看起来相当权威.&lt;/p>
+&lt;p>MPI操作的单元是进程,值得注意的是,市面上有一些并行编程的教程使用的是OpenMP, OpenMP面向的是线程级的场景,而MPI的粒度是进程间的.&lt;/p>
+&lt;p>MPI中第一个重要概念是通讯器(communicator).通讯器定义了一组能够互相发消息的进程。在这组进程中，每个进程会被分配一个序号，称作&lt;em>秩&lt;/em>（rank），进程间显性地通过指定秩来进行通信。&lt;/p>
+&lt;p>通信的基础建立在不同进程间发送和接收操作。一个进程可以通过指定另一个进程的秩以及一个独一无二的消息&lt;em>标签&lt;/em>（&lt;em>tag&lt;/em>）来发送消息给另一个进程。接受者可以发送一个接收特定标签标记的消息的请求（或者也可以完全不管标签，接收任何消息），然后依次处理接收到的数据。类似这样的涉及一个发送者以及一个接受者的通信被称作&lt;em>点对点&lt;/em>（point-to-point）通信。&lt;/p>
+&lt;p>MPI的安装和配置非常简单,如果你使用Arch Linux&lt;/p>
+&lt;p>你可以使用&lt;/p>
+&lt;div class="highlight">&lt;pre tabindex="0" class="chroma">&lt;code class="language-bash" data-lang="bash">&lt;span class="line">&lt;span class="cl">sudo pacman -S openmpi
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">或
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">paru -S mpich
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>如果是Debian/Ubuntu&lt;/p>
+&lt;div class="highlight">&lt;pre tabindex="0" class="chroma">&lt;code class="language-bash" data-lang="bash">&lt;span class="line">&lt;span class="cl">sudo apt update
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">sudo apt install openmpi-bin openmpi-common libopenmpi-dev
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="c1"># 你也可以选择按照教程中的方法安装mpich&lt;/span>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>通过这些方法来安装mpi库.&lt;/p>
+&lt;p>现在我们就可以动手写一个MPI的Hello World了&lt;/p>
+&lt;div class="highlight">&lt;pre tabindex="0" class="chroma">&lt;code class="language-c" data-lang="c">&lt;span class="line">&lt;span class="cl">&lt;span class="cp">#include&lt;/span> &lt;span class="cpf">&amp;lt;mpi.h&amp;gt;&lt;/span>&lt;span class="cp">
+&lt;/span>&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="cp">#include&lt;/span> &lt;span class="cpf">&amp;lt;stdio.h&amp;gt;&lt;/span>&lt;span class="cp">
+&lt;/span>&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="cp">&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="kt">int&lt;/span> &lt;span class="nf">main&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="kt">int&lt;/span> &lt;span class="n">argc&lt;/span>&lt;span class="p">,&lt;/span> &lt;span class="kt">char&lt;/span>&lt;span class="o">**&lt;/span> &lt;span class="n">argv&lt;/span>&lt;span class="p">)&lt;/span> &lt;span class="p">{&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="c1">// 初始化 MPI 环境
+&lt;/span>&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="c1">&lt;/span> &lt;span class="nf">MPI_Init&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="nb">NULL&lt;/span>&lt;span class="p">,&lt;/span> &lt;span class="nb">NULL&lt;/span>&lt;span class="p">);&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="c1">// 通过调用以下方法来得到所有可以工作的进程数量
+&lt;/span>&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="c1">&lt;/span> &lt;span class="kt">int&lt;/span> &lt;span class="n">world_size&lt;/span>&lt;span class="p">;&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="nf">MPI_Comm_size&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="n">MPI_COMM_WORLD&lt;/span>&lt;span class="p">,&lt;/span> &lt;span class="o">&amp;amp;&lt;/span>&lt;span class="n">world_size&lt;/span>&lt;span class="p">);&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="c1">// 得到当前进程的秩
+&lt;/span>&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="c1">&lt;/span> &lt;span class="kt">int&lt;/span> &lt;span class="n">world_rank&lt;/span>&lt;span class="p">;&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="nf">MPI_Comm_rank&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="n">MPI_COMM_WORLD&lt;/span>&lt;span class="p">,&lt;/span> &lt;span class="o">&amp;amp;&lt;/span>&lt;span class="n">world_rank&lt;/span>&lt;span class="p">);&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="c1">// 得到当前进程的名字
+&lt;/span>&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="c1">&lt;/span> &lt;span class="kt">char&lt;/span> &lt;span class="n">processor_name&lt;/span>&lt;span class="p">[&lt;/span>&lt;span class="n">MPI_MAX_PROCESSOR_NAME&lt;/span>&lt;span class="p">];&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="kt">int&lt;/span> &lt;span class="n">name_len&lt;/span>&lt;span class="p">;&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="nf">MPI_Get_processor_name&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="n">processor_name&lt;/span>&lt;span class="p">,&lt;/span> &lt;span class="o">&amp;amp;&lt;/span>&lt;span class="n">name_len&lt;/span>&lt;span class="p">);&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="c1">// 打印一条带有当前进程名字，秩以及整个 communicator 的大小的 hello world 消息。
+&lt;/span>&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="c1">&lt;/span> &lt;span class="nf">printf&lt;/span>&lt;span class="p">(&lt;/span>&lt;span class="s">&amp;#34;Hello World from processor %s, rank %d out of %d processors&lt;/span>&lt;span class="se">\n&lt;/span>&lt;span class="s">&amp;#34;&lt;/span>&lt;span class="p">,&lt;/span> &lt;span class="n">processor_name&lt;/span>&lt;span class="p">,&lt;/span> &lt;span class="n">world_rank&lt;/span>&lt;span class="p">,&lt;/span> &lt;span class="n">world_size&lt;/span>&lt;span class="p">);&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="c1">// 释放 MPI 的一些资源
+&lt;/span>&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="c1">&lt;/span> &lt;span class="nf">MPI_Finalize&lt;/span>&lt;span class="p">();&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="k">return&lt;/span> &lt;span class="mi">0&lt;/span>&lt;span class="p">;&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="p">}&lt;/span>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>一般来说并行计算代码有相对固定的格式:&lt;/p>
+&lt;p>&lt;img src="https://i0.wp.com/tvax1.sinaimg.cn/large/009XQ7msly1ijnz63yp8pj30cv0ujtbw.jpg"
+loading="lazy"
+alt="图片"
+>&lt;/p>
+&lt;p>MPI 环境必须使用&lt;/p>
+&lt;div class="highlight">&lt;pre tabindex="0" class="chroma">&lt;code class="language-c" data-lang="c">&lt;span class="line">&lt;span class="cl">&lt;span class="nf">MPI_Init&lt;/span>&lt;span class="p">(&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="kt">int&lt;/span>&lt;span class="o">*&lt;/span> &lt;span class="n">argc&lt;/span>&lt;span class="p">,&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="kt">char&lt;/span>&lt;span class="o">***&lt;/span> &lt;span class="n">argv&lt;/span>&lt;span class="p">)&lt;/span>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>来初始化&lt;/p>
+&lt;p>在 &lt;code>MPI_Init&lt;/code> 的过程中，所有 MPI 的全局变量或者内部变量都会被创建。举例来说，一个通讯器 communicator 会根据所有可用的进程被创建出来（进程是我们通过 mpi 运行时的参数指定的），然后每个进程会被分配独一无二的秩 rank。&lt;/p>
+&lt;p>然后是&lt;/p>
+&lt;div class="highlight">&lt;pre tabindex="0" class="chroma">&lt;code class="language-c" data-lang="c">&lt;span class="line">&lt;span class="cl">&lt;span class="nf">MPI_Comm_size&lt;/span>&lt;span class="p">(&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="n">MPI_Comm&lt;/span> &lt;span class="n">communicator&lt;/span>&lt;span class="p">,&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="kt">int&lt;/span>&lt;span class="o">*&lt;/span> &lt;span class="n">size&lt;/span>&lt;span class="p">)&lt;/span>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>这个函数返回 communicator 的大小，也就是 &lt;code>communicator&lt;/code> 中可用的进程数量。我们代码中使用了&lt;code>MPI_COMM_WORLD&lt;/code>,这个&lt;code>communicator&lt;/code>是默认由MPI生成的,所以可以直接用.这里&lt;code>communicator&lt;/code>的数量在一般情况下是我们计算机CPU的最大核心数.&lt;/p>
+&lt;div class="highlight">&lt;pre tabindex="0" class="chroma">&lt;code class="language-c" data-lang="c">&lt;span class="line">&lt;span class="cl">&lt;span class="nf">MPI_Comm_rank&lt;/span>&lt;span class="p">(&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="n">MPI_Comm&lt;/span> &lt;span class="n">communicator&lt;/span>&lt;span class="p">,&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="kt">int&lt;/span>&lt;span class="o">*&lt;/span> &lt;span class="n">rank&lt;/span>&lt;span class="p">)&lt;/span>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>&lt;code>MPI_Comm_rank&lt;/code> 这个函数会返回 &lt;code>communicator&lt;/code> 中当前进程的 rank。 &lt;code>communicator&lt;/code> 中每个进程会以此得到一个从0开始递增的数字作为 rank 值。rank 值主要是用来指定发送或者接受信息时对应的进程。&lt;/p>
+&lt;p>然后是&lt;/p>
+&lt;div class="highlight">&lt;pre tabindex="0" class="chroma">&lt;code class="language-c" data-lang="c">&lt;span class="line">&lt;span class="cl">&lt;span class="nf">MPI_Get_processor_name&lt;/span>&lt;span class="p">(&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="kt">char&lt;/span>&lt;span class="o">*&lt;/span> &lt;span class="n">name&lt;/span>&lt;span class="p">,&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="kt">int&lt;/span>&lt;span class="o">*&lt;/span> &lt;span class="n">name_length&lt;/span>&lt;span class="p">)&lt;/span>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>这个函数教程中说返回的是当前进程实际跑的时候所在的处理器名字。实际会返回当前主机的名字,这是因为MPI往往跑在集群中,这时候你就可以通过&lt;code>MPI_Get_processor_name&lt;/code>来得到当前进程实际跑的时候所在的处理器名字。&lt;/p>
+&lt;p>最后一个调用是：&lt;/p>
+&lt;div class="highlight">&lt;pre tabindex="0" class="chroma">&lt;code class="language-c" data-lang="c">&lt;span class="line">&lt;span class="cl">&lt;span class="nf">MPI_Finalize&lt;/span>&lt;span class="p">()&lt;/span>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>&lt;code>MPI_Finalize&lt;/code> 是用来清理 MPI 环境的。这个调用之后就没有 MPI 函数可以被调用了。&lt;/p>
+&lt;p>我们可以使用&lt;/p>
+&lt;div class="highlight">&lt;pre tabindex="0" class="chroma">&lt;code class="language-bash" data-lang="bash">&lt;span class="line">&lt;span class="cl">mpicc someProgram.c -o someProgram
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>的方式来编译我们的并行程序(这里不建议用gcc来编译的原因是mpi程序引用了mpi.h、MPI 通信函数以及相关运行时库。如果编译器找不到这些依赖，就会报 &lt;code>mpi.h: No such file or directory&lt;/code>、&lt;code>undefined reference to MPI_Init&lt;/code> 之类的错误, 你可以使用一长串 &lt;code>-I&lt;/code>、&lt;code>-L&lt;/code>、&lt;code>-l&lt;/code> 参数来指定这些参数,但还是建议使用更加省事的mpicc来进行编译.)&lt;/p>
+&lt;p>C 程序用 &lt;code>mpicc&lt;/code>&lt;/p>
+&lt;p>C++ 程序可以用 &lt;code>mpicxx&lt;/code> 或 &lt;code>mpic++&lt;/code>&lt;/p>
+&lt;p>编译完成后我们可以使用&lt;/p>
+&lt;div class="highlight">&lt;pre tabindex="0" class="chroma">&lt;code class="language-bash" data-lang="bash">&lt;span class="line">&lt;span class="cl">mpirun -np &lt;span class="m">8&lt;/span> ./someProgram
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>来运行我们的程序,还记得我们上面说的进程可以通过 mpi 运行时的参数指定吗? 这里的 &lt;code>-np&lt;/code>参数就是用来指定我们使用的内核数的.&lt;/p>
+&lt;p>我的电脑是8核CPU,所以一般来说这里最大能设为8,如果超出8,就会报这样的错:&lt;/p>
+&lt;div class="highlight">&lt;pre tabindex="0" class="chroma">&lt;code class="language-bash" data-lang="bash">&lt;span class="line">&lt;span class="cl">--------------------------------------------------------------------------
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">There are not enough slots available in the system to satisfy the &lt;span class="m">10&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">slots that were requested by the application:
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> ./helloworld
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">Either request fewer procs &lt;span class="k">for&lt;/span> your application, or make more slots
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">available &lt;span class="k">for&lt;/span> use.
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">A &lt;span class="s2">&amp;#34;slot&amp;#34;&lt;/span> is the PRRTE term &lt;span class="k">for&lt;/span> an allocatable unit where we can
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">launch a process. The number of slots available are defined by the
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">environment in which PRRTE processes are run:
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> 1. Hostfile, via &lt;span class="s2">&amp;#34;slots=N&amp;#34;&lt;/span> clauses &lt;span class="o">(&lt;/span>N defaults to number of
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> processor cores &lt;span class="k">if&lt;/span> not provided&lt;span class="o">)&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> 2. The --host &lt;span class="nb">command&lt;/span> line parameter, via a &lt;span class="s2">&amp;#34;:N&amp;#34;&lt;/span> suffix on the
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> hostname &lt;span class="o">(&lt;/span>N defaults to &lt;span class="m">1&lt;/span> &lt;span class="k">if&lt;/span> not provided&lt;span class="o">)&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> 3. Resource manager &lt;span class="o">(&lt;/span>e.g., SLURM, PBS/Torque, LSF, etc.&lt;span class="o">)&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> 4. If none of a hostfile, the --host &lt;span class="nb">command&lt;/span> line parameter, or an
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> RM is present, PRRTE defaults to the number of processor cores
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">In all the above cases, &lt;span class="k">if&lt;/span> you want PRRTE to default to the number
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">of hardware threads instead of the number of processor cores, use the
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">--use-hwthread-cpus option.
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">Alternatively, you can use the --map-by :OVERSUBSCRIBE option to ignore the
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">number of available slots when deciding the number of processes to
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">launch.
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">--------------------------------------------------------------------------
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>现代CPU一般都支持超线程,所以我们可以加上&lt;code>--use-hwthread-cpus&lt;/code>来实现更多进程的同时运行(有趣的是CPU的超线程可能是并行也可能是并发,Intel的超线程技术就是并行).&lt;/p>
+&lt;p>当然,程序也给了你无限拓展进程的能力: 你可以使用&lt;code>--oversubscribe&lt;/code>参数来无视 slot 上限强行启动更多进程,但不建议你这样做,这回导致你的计算机运行变慢,如果你强行启动的进程过多,还会卡死你的系统,严重时你甚至将无法使用键盘&lt;/p>
+&lt;p>更危险的情况是,请不要用root权限运行并行程序,这是因为 MPI 运行时会在临时目录创建大量通信文件。如果以 root 运行且 TMPDIR 配错（比如指到 / 或系统关键目录），清理阶段可能误删系统文件——造成&amp;quot;灾难性破坏&amp;quot;。&lt;/p>
+&lt;p>所幸OpenMPI加了一道防护,如果你只是在&lt;code>mpirun -np 8 ./someProgram&lt;/code>前加上sudo ,程序会报错:&lt;/p>
+&lt;div class="highlight">&lt;pre tabindex="0" class="chroma">&lt;code class="language-bash" data-lang="bash">&lt;span class="line">&lt;span class="cl">prterun has detected an attempt to run as root.
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">Running as root is *strongly* discouraged as any mistake &lt;span class="o">(&lt;/span>e.g., in
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">defining TMPDIR&lt;span class="o">)&lt;/span> or bug can result in catastrophic damage to the OS
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">file system, leaving your system in an unusable state.
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">We strongly suggest that you run prterun as a non-root user.
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">You can override this protection by adding the --allow-run-as-root
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">option to your &lt;span class="nb">command&lt;/span> line. However, we reiterate our strong advice
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">against doing so - please &lt;span class="k">do&lt;/span> so at your own risk.
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">--------------------------------------------------------------------------
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div></description></item></channel></rss>
