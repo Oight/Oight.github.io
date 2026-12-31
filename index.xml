@@ -1,4 +1,43 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Oight</title><link>https://Oight.github.io/</link><description>Recent content on Oight</description><generator>Hugo -- gohugo.io</generator><language>zh-cn</language><copyright>Oight</copyright><lastBuildDate>Thu, 03 Dec 2026 10:29:47 +0800</lastBuildDate><atom:link href="https://Oight.github.io/index.xml" rel="self" type="application/rss+xml"/><item><title>并行编程学习--MPI</title><link>https://Oight.github.io/p/%E5%B9%B6%E8%A1%8C%E7%BC%96%E7%A8%8B%E5%AD%A6%E4%B9%A0--mpi/</link><pubDate>Thu, 03 Dec 2026 10:29:47 +0800</pubDate><guid>https://Oight.github.io/p/%E5%B9%B6%E8%A1%8C%E7%BC%96%E7%A8%8B%E5%AD%A6%E4%B9%A0--mpi/</guid><description>&lt;p>本来今天要开始做6.824中的Lab1的,但发现以前好像没有接触过并行编程,所以没太想明白要如何并行组织 MapReduce中的Worker进程,所以搜了并行编程的教程,发现还蛮好玩的.所以在这里记录一下.&lt;/p>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Oight</title><link>https://Oight.github.io/</link><description>Recent content on Oight</description><generator>Hugo -- gohugo.io</generator><language>zh-cn</language><copyright>Oight</copyright><lastBuildDate>Thu, 31 Dec 2026 10:29:47 +0800</lastBuildDate><atom:link href="https://Oight.github.io/index.xml" rel="self" type="application/rss+xml"/><item><title>2026年终总结</title><link>https://Oight.github.io/p/2026%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/</link><pubDate>Thu, 31 Dec 2026 10:29:47 +0800</pubDate><guid>https://Oight.github.io/p/2026%E5%B9%B4%E7%BB%88%E6%80%BB%E7%BB%93/</guid><description>&lt;h2 id="于是我放弃了ctf">于是我放弃了CTF
+&lt;/h2>&lt;p>如你所见这是我的2026年终总结，标题本来想叫&amp;quot;于是我放弃了网络安全&amp;quot;的，但仔细一想我好像从来没有做过网络安全相关的工作，又谈何放弃。&lt;/p>
+&lt;h3 id="before-strat">Before Strat
+&lt;/h3>&lt;p>天又冷了，哈尔滨的冬天来得很早，到十月，吹一阵风，树上的叶子就黄一番，吹这么十几次，叶子就全落了。 暖气也慢慢热起来了，供暖公司的烟囱也开始冒白烟，哈尔滨的风很奇怪，一开始供暖就不刮了，然后天就开始变灰，像一个翻过来的碗倒扣下来。 有时候我不喜欢哈尔滨，这里的冬天太长，晚上雾蒙蒙的，路灯照过去也就看见十来米远。再往远就啥也看不清了。 有时候晚上回宿舍，地面上就铺厚厚的一层雪，我就这么一脚深一脚浅地走，看不到地上是地板还是钢板，如果是钢板，简直滑得不得了。这种路又不能不走，总不能站这儿等雪停吧。雪停不了，这我知道。在哈尔滨，冬天的雪停不了。&lt;/p>
+&lt;h3 id="关于生活">关于生活
+&lt;/h3>&lt;p>在学校里的生活和往年相比不能说是迥然不同，也能说是完全一致。除了课表上课程的变化外，每天的生活并没有更多变化，我又是一个debu,曾经无数次有想，等什么时候有大量空闲时间后去城市里到处逛逛，去零食店买点零食，然后爽摆一整天。但到2026年的最后一天，除了爽摆一整天外的其他事终究是没能做到。&lt;/p>
+&lt;p>要说今年和去年相比真有什么不一样，那我觉得可能是我睡了更多的懒觉。去年的时候除了生病后我会回宿舍躺尸外，每天都是准时6:45起床然后收拾东西出门。不过我起这么早到不是因为我非常自律，只是单纯不想待在宿舍里浪费生命。我会去教室里精心找个有插座的舒适的座位，连上WIFI,然后在教室里自习的同学的浓厚的学习氛围里浪费生命。&lt;/p>
+&lt;p>不过这些变化也是下半年才开始有的，下半年在见识到LLM的迅猛发展之后，已经光速转变为投降派，转而贯彻大睡理论了。我开始赖床，有时候室友都起了我还没起，在宿舍爽看一整天V（唉，管人痴无言了）&lt;/p>
+&lt;p>至于学业，我的成绩实在有碍观瞻，上半年也是喜提人生的第一个挂科，所以在这里一笔带过&lt;/p>
+&lt;h3 id="关于比赛">关于比赛
+&lt;/h3>&lt;p>上半年的时候由于我过往CTF经历实在太区，但又还对自己抱有不切实际的幻想，总以为努努力总能成为很厉害的CTFer。 于是我把上半年几乎所有时间都投入到CTF上，结果迎来了每场线下赛都成功爆零的优异成绩。在反复经历每场比赛都被学长学姐和队内大哥拖进线下，又每场比赛都区完了只能坐牢的痛苦经历后，在上半年长城杯结束也是正式进入半退役的状态。&lt;/p>
+&lt;p>其中最痛苦的莫过于在长城杯线下，工具用太少导致启动工具后找不到随机生成的密码登不上控制面板从而没有做出签到题，回学校后发现密码就在启动日志的最开头，然后一把梭直接弹计算器，&lt;del>那一刻我感觉我是LexBurner&lt;/del>。&lt;/p>
+&lt;p>回忆我两年的CTF生涯，似乎全都是在爆零中度过的，由于高中各种各样的原因，每天都浑浑噩噩得度过，导致高中生活的句号并不完美，所以在上大学的一开始，我就想要在做所有事情的时候都尽全力去做，这样哪怕最后结果不尽如人意，但也能说至少努力了，只不过能力到这了没办法。所以在学习CTF的过程中我也是尽量这样做的，每天都用大量的时间在CTF上，但每次的成绩都很差。打线上赛的时候，看到其他学校的新生如狼似虎，我却只能看着题目抓瞎，有时候运气好能做一两道签到题，然后被中等题卡一天，有时候连签到也做不出来。排行榜上名列前茅的甚至有时候不是其他学校和我同时入门的新生，而是比我小很多的天才高中生，天才初中生。不过这个阶段我并没失去信心，世界上总有天才，求诸于外不如求诸于己。只要和自己比在持续进步就好了，这样只要花时间，有一天我也可以很厉害的，但也事与愿违。学完的知识点立马就忘，很多知识点完全无法理解，好不容易理解了做出了例题，可以学习下一个知识，然后过一周两周遇见考察前一个知识点的题目还是完全无法理解，拼尽全力无法战胜。&lt;/p>
+&lt;p>在这样一直反复中，我开始参加线下赛，然后就是无穷无尽的坐牢。同时实验室的新生也开始展露头角了，今年的长城杯刚好是学长学姐毕业前最后一场CTF,但由于我实在太区导致成绩也是区完了，时至今日我也时常在想，要是我早点退役，他们和更强的新生组队，结果会不会不一样。&lt;/p>
+&lt;p>然后我开始半退役，想要开始做一些行政工作，但结果也是不出意外地搞砸了所有事。&lt;/p>
+&lt;p>同时因为AI的影响，CTF也早已从 hack for fun 变成了 pay to win&lt;/p>
+&lt;p>所以我放弃了CTF, 在10月我提交了退出实验室的申请，正式退队。两年的CTF生涯也是正式结束了，在我还是一名CTFer的时候，看到其他人在tag里挂出的CTFer, Security Researcher, Bug Bounty Hunter以及各种CVE编号非常羡慕，但在CTF生涯结束之前也终究是没能做出可以让我挂上这些tag的成果，可以说这是CTF生涯另一大遗憾吧。&lt;/p>
+&lt;p>感觉确实可以说一句，&amp;ldquo;我从来没觉得打CTF开心过&amp;quot;了（笑）&lt;/p>
+&lt;h3 id="我对ai的看法">我对AI的看法
+&lt;/h3>&lt;p>人工智能发展得实在太快了，在带新生的时候，也就是26年年初，我觉得人工智能虽然强大，但仍然不能取代人类，放弃大脑直接投靠AI的想法实在是太蠢了，人类还是要摆脱AI的影响，踏实学习东西，夯实基本功。后来各家AI都开始上cyber墙，所以我很长一段时间没有接触前沿模型。&lt;/p>
+&lt;p>在此期间我也听说了大模型疯狂迭代，已经变得超级厉害了。但这时候我的想法还是，人工智能终究只是工具，人工智能工作还是要依托人类来进行，还是需要人类来做大量的prompt engineering，做Harness Engineering，编排工作流。后来听说人工智能在人类的辅助下攻破了黎曼猜想，这时候我还觉得我的判断没问题。&lt;/p>
+&lt;p>直到OpenAI宣布，不需要人类辅助，人工智能自己就能完成得又快又好，人类在相当多的时候反而成了瓶颈，同时甩出了扩展黎曼猜想证明，比Claude在人类辅助下所证明的lean代码更少。&lt;/p>
+&lt;p>这无疑让我震惊瘫坐了。&lt;/p>
+&lt;p>由于要打一个作品赛，我购买了GPT,这时候是GPT6.2, 在比赛过程中，从架构设计到代码实现，全都是用AI做的，甚至创意和创新点也是AI想的，我无疑是喜悦又恐惧的。喜悦的是AI节省了大量的工作量，恐惧的是，原来所谓人类无法被AI取代的铁证之一就是人类来提供创意和思路，由AI来实现，但工程实践中证明了人类的创意和思路反倒可能限制AI的发挥。&lt;/p>
+&lt;p>后来GPT6.3 Astra发表后，LLM能力开始向物理世界渗透，同时LLM恐怖的迭代速度也很令人恐惧，从GPT5.6到GPT6.3只过了5个月。&lt;/p>
+&lt;p>现在或许我依然认为人类是无法被人工智能所取代的，但我已经找不到人类有但人工智能没有的独特能力了。&lt;/p>
+&lt;p>所以我开始当逃兵了，我开始学习在AI时代来说陈旧的没有价值的知识，看一些分布式的经典论文，学习MPI, 一行行手写算法。在学习的过程中刻意降低AI的存在，使用网页版的AI,而不是Agent,因为如果我问了Agent一个应用要怎么做，最后的结果只能是我的想法全都被批驳得一文不值然后 Full access 让他全权生成能跑但不符合我心意且完全看不懂的一堆东西。&lt;/p>
+&lt;p>或许我可以不断优化提示词，让AI不断修改最后做出一个看起来满足我的需求且能跑得东西出来，但我觉得创造东西是人类主体性的一部分。我始终不愿意将人类的主体性让渡给人工智能，在实际生产中人工智能主导一切而人类只是作为人工智能的附庸，这我有点不太能接受。但这似乎确实是更先进的生产方式。&lt;/p>
+&lt;p>我不知道莫名讨厌AI做出的东西的原因是什么，我也不知道如何应对AI的冲击，我自己古法编程照样也什么都做不出来。不知道，但我现在只能做鸵鸟把头埋起来了。&lt;/p>
+&lt;h3 id="the-end">The End
+&lt;/h3>&lt;p>在短暂且不快乐的CTF生涯中，还是认识了很多很好的师傅，教了我很多东西，和志同道合的人一起做一件事，可能算是我无聊又失败的大学生活中唯一的慰籍。&lt;/p>
+&lt;p>在新的一年，希望可以开启人生的新篇章&lt;/p>
+&lt;ul>
+&lt;li>找到第一份实习&lt;/li>
+&lt;li>和朋友一起玩一些游戏&lt;/li>
+&lt;li>持续进步&lt;/li>
+&lt;li>天天开心&lt;/li>
+&lt;/ul>
+&lt;p>嘟嘟嘟嘟嘟
+2026年12月31日&lt;/p></description></item><item><title>并行编程学习--MPI</title><link>https://Oight.github.io/p/%E5%B9%B6%E8%A1%8C%E7%BC%96%E7%A8%8B%E5%AD%A6%E4%B9%A0--mpi/</link><pubDate>Thu, 03 Dec 2026 10:29:47 +0800</pubDate><guid>https://Oight.github.io/p/%E5%B9%B6%E8%A1%8C%E7%BC%96%E7%A8%8B%E5%AD%A6%E4%B9%A0--mpi/</guid><description>&lt;p>本来今天要开始做6.824中的Lab1的,但发现以前好像没有接触过并行编程,所以没太想明白要如何并行组织 MapReduce中的Worker进程,所以搜了并行编程的教程,发现还蛮好玩的.所以在这里记录一下.&lt;/p>
 &lt;h3 id="什么是并行编程">什么是并行编程
 &lt;/h3>&lt;p>并行编程是指将一个大型任务分解为多个子任务,并在多个处理单元上同时执行这些子任务,从而加快任务完成速度和提高系统性能.它是多线程编程的一种扩展,专注于充分利用现代多核、众核或异构处理器的计算能力.&lt;/p>
 &lt;h3 id="为什么需要并行编程">为什么需要并行编程
@@ -133,7 +172,28 @@ alt="图片"
 &lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">option to your &lt;span class="nb">command&lt;/span> line. However, we reiterate our strong advice
 &lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">against doing so - please &lt;span class="k">do&lt;/span> so at your own risk.
 &lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">--------------------------------------------------------------------------
-&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div></description></item><item><title>2026鲲鹏杯-图书馆WP</title><link>https://Oight.github.io/p/2026%E9%B2%B2%E9%B9%8F%E6%9D%AF-%E5%9B%BE%E4%B9%A6%E9%A6%86wp/</link><pubDate>Sat, 28 Nov 2026 10:29:47 +0800</pubDate><guid>https://Oight.github.io/p/2026%E9%B2%B2%E9%B9%8F%E6%9D%AF-%E5%9B%BE%E4%B9%A6%E9%A6%86wp/</guid><description>&lt;h2 id="图书馆">图书馆
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;h3 id="mpi_send-和-mpi_recv">MPI_Send 和 MPI_Recv
+&lt;/h3>&lt;p>在并行编程中，进程间的协作是非常重要的，&lt;code>MPI_Send()&lt;/code>函数和&lt;code>MPI_Recv()&lt;/code>就是其中特别重要的两个工具。&lt;/p>
+&lt;p>顾名思义，MPI_Send()函数是进程用来向外发出信息的，而MPI_Recv()函数是进程用来接收其他进程发出的信息的。&lt;/p>
+&lt;p>下面给出函数定义&lt;/p>
+&lt;div class="highlight">&lt;pre tabindex="0" class="chroma">&lt;code class="language-c" data-lang="c">&lt;span class="line">&lt;span class="cl">&lt;span class="nf">MPI_Send&lt;/span>&lt;span class="p">(&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="kt">void&lt;/span>&lt;span class="o">*&lt;/span> &lt;span class="n">data&lt;/span>&lt;span class="p">,&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="kt">int&lt;/span> &lt;span class="n">count&lt;/span>&lt;span class="p">,&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="n">MPI_Datatype&lt;/span> &lt;span class="n">datatype&lt;/span>&lt;span class="p">,&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="kt">int&lt;/span> &lt;span class="n">destination&lt;/span>&lt;span class="p">,&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="kt">int&lt;/span> &lt;span class="n">tag&lt;/span>&lt;span class="p">,&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="n">MPI_Comm&lt;/span> &lt;span class="n">communicator&lt;/span>&lt;span class="p">)&lt;/span>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>data是要发送数据的首地址， count是要发送数据的个数， datatype 是发送数据的类型， destination 接收数据的进程号， tag 数据标签， communicator 通信子。&lt;/p>
+&lt;div class="highlight">&lt;pre tabindex="0" class="chroma">&lt;code class="language-c" data-lang="c">&lt;span class="line">&lt;span class="cl">&lt;span class="nf">MPI_Recv&lt;/span>&lt;span class="p">(&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="kt">void&lt;/span>&lt;span class="o">*&lt;/span> &lt;span class="n">data&lt;/span>&lt;span class="p">,&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="kt">int&lt;/span> &lt;span class="n">count&lt;/span>&lt;span class="p">,&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="n">MPI_Datatype&lt;/span> &lt;span class="n">datatype&lt;/span>&lt;span class="p">,&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="kt">int&lt;/span> &lt;span class="n">source&lt;/span>&lt;span class="p">,&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="kt">int&lt;/span> &lt;span class="n">tag&lt;/span>&lt;span class="p">,&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="n">MPI_Comm&lt;/span> &lt;span class="n">communicator&lt;/span>&lt;span class="p">,&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="n">MPI_Status&lt;/span>&lt;span class="o">*&lt;/span> &lt;span class="n">status&lt;/span>&lt;span class="p">)&lt;/span>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>MPI_Recv是接收数据的首地址，count是接收数据的个数，datatype 发送数据的进程号，tag 是数据标签， communicator 是通信子， Status 一般可取 MPI_STATUS_IGNORE&lt;/p>
+&lt;p>这里tag数据标签的作用是用来标识此次通信的编号，避免混乱的。&lt;/p></description></item><item><title>2026鲲鹏杯-图书馆WP</title><link>https://Oight.github.io/p/2026%E9%B2%B2%E9%B9%8F%E6%9D%AF-%E5%9B%BE%E4%B9%A6%E9%A6%86wp/</link><pubDate>Sat, 28 Nov 2026 10:29:47 +0800</pubDate><guid>https://Oight.github.io/p/2026%E9%B2%B2%E9%B9%8F%E6%9D%AF-%E5%9B%BE%E4%B9%A6%E9%A6%86wp/</guid><description>&lt;h2 id="图书馆">图书馆
 &lt;/h2>&lt;p>打开题目存在两个登录入口，上面那个是有验证码不好登，下面的没有验证码，所以先测试下面的登录入口&lt;/p>
 &lt;p>&lt;img src="https://i0.wp.com/tvax2.sinaimg.cn/large/009XQ7msgy1iji1a3srevj31z31321kx.jpg"
 loading="lazy"

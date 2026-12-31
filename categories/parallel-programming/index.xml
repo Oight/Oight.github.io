@@ -133,4 +133,25 @@ alt="图片"
 &lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">option to your &lt;span class="nb">command&lt;/span> line. However, we reiterate our strong advice
 &lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">against doing so - please &lt;span class="k">do&lt;/span> so at your own risk.
 &lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">--------------------------------------------------------------------------
-&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div></description></item></channel></rss>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;h3 id="mpi_send-和-mpi_recv">MPI_Send 和 MPI_Recv
+&lt;/h3>&lt;p>在并行编程中，进程间的协作是非常重要的，&lt;code>MPI_Send()&lt;/code>函数和&lt;code>MPI_Recv()&lt;/code>就是其中特别重要的两个工具。&lt;/p>
+&lt;p>顾名思义，MPI_Send()函数是进程用来向外发出信息的，而MPI_Recv()函数是进程用来接收其他进程发出的信息的。&lt;/p>
+&lt;p>下面给出函数定义&lt;/p>
+&lt;div class="highlight">&lt;pre tabindex="0" class="chroma">&lt;code class="language-c" data-lang="c">&lt;span class="line">&lt;span class="cl">&lt;span class="nf">MPI_Send&lt;/span>&lt;span class="p">(&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="kt">void&lt;/span>&lt;span class="o">*&lt;/span> &lt;span class="n">data&lt;/span>&lt;span class="p">,&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="kt">int&lt;/span> &lt;span class="n">count&lt;/span>&lt;span class="p">,&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="n">MPI_Datatype&lt;/span> &lt;span class="n">datatype&lt;/span>&lt;span class="p">,&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="kt">int&lt;/span> &lt;span class="n">destination&lt;/span>&lt;span class="p">,&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="kt">int&lt;/span> &lt;span class="n">tag&lt;/span>&lt;span class="p">,&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="n">MPI_Comm&lt;/span> &lt;span class="n">communicator&lt;/span>&lt;span class="p">)&lt;/span>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>data是要发送数据的首地址， count是要发送数据的个数， datatype 是发送数据的类型， destination 接收数据的进程号， tag 数据标签， communicator 通信子。&lt;/p>
+&lt;div class="highlight">&lt;pre tabindex="0" class="chroma">&lt;code class="language-c" data-lang="c">&lt;span class="line">&lt;span class="cl">&lt;span class="nf">MPI_Recv&lt;/span>&lt;span class="p">(&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="kt">void&lt;/span>&lt;span class="o">*&lt;/span> &lt;span class="n">data&lt;/span>&lt;span class="p">,&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="kt">int&lt;/span> &lt;span class="n">count&lt;/span>&lt;span class="p">,&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="n">MPI_Datatype&lt;/span> &lt;span class="n">datatype&lt;/span>&lt;span class="p">,&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="kt">int&lt;/span> &lt;span class="n">source&lt;/span>&lt;span class="p">,&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="kt">int&lt;/span> &lt;span class="n">tag&lt;/span>&lt;span class="p">,&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="n">MPI_Comm&lt;/span> &lt;span class="n">communicator&lt;/span>&lt;span class="p">,&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="n">MPI_Status&lt;/span>&lt;span class="o">*&lt;/span> &lt;span class="n">status&lt;/span>&lt;span class="p">)&lt;/span>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>MPI_Recv是接收数据的首地址，count是接收数据的个数，datatype 发送数据的进程号，tag 是数据标签， communicator 是通信子， Status 一般可取 MPI_STATUS_IGNORE&lt;/p>
+&lt;p>这里tag数据标签的作用是用来标识此次通信的编号，避免混乱的。&lt;/p></description></item></channel></rss>
